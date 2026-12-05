@@ -1,5 +1,10 @@
 "use client";
 
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import type { ConfettiProps } from "react-confetti-blast";
+import ConfettiExplosion from "react-confetti-blast";
+import { toast } from "sonner";
+
 import { ButtonWithLoader } from "@/components/button-with-loader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,12 +19,9 @@ import { descriptions } from "@/lib/descriptions";
 import { emojis } from "@/lib/emojis";
 import type { LabyrinthPath } from "@/lib/labyrinth";
 import { cn } from "@/lib/utils";
-import { words, type Word } from "@/lib/words";
+import { type Word,words } from "@/lib/words";
 import type { SolveLabyrinthRequest, SolveLabyrinthResponse } from "@/worker";
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import type { ConfettiProps } from "react-confetti-blast";
-import ConfettiExplosion from "react-confetti-blast";
-import { toast } from "sonner";
+
 import { MultiSelect } from "./multi-select";
 
 const maxDepth = 10;
@@ -164,12 +166,10 @@ function LabyrinthSolver() {
           intervalDuration: event.data.intervalDuration,
         });
 
-        if (animationFrameRef.current === null) {
-          animationFrameRef.current = requestAnimationFrame(() => {
-            animationFrameRef.current = null;
-            flushPendingSolutions();
-          });
-        }
+        animationFrameRef.current ??= requestAnimationFrame(() => {
+          animationFrameRef.current = null;
+          flushPendingSolutions();
+        });
 
         if (!hasCelebratedRef.current) {
           hasCelebratedRef.current = true;
