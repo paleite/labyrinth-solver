@@ -420,4 +420,4 @@ function LabyrinthSolver() {
   );
 }
 
-export default LabyrinthSolver;
+export { LabyrinthSolver };
