@@ -1,0 +1,20 @@
+name: ESLint migration diagnostics
+on:
+  push:
+    branches: [chore/eslint-policy-alignment]
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+      - run: corepack enable
+      - run: pnpm install --no-frozen-lockfile
+      - name: Lockfile patch
+        run: git diff -- pnpm-lock.yaml
+      - run: pnpm run lint:policy
+      - run: pnpm exec eslint . --format json
